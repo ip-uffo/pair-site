@@ -148,9 +148,9 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: colu
     <section class="results" aria-labelledby="res-h">
       <div class="res-head">
         <h2 id="res-h">結果</h2>
-        <button type="button" class="btn ghost" id="copy">結果をコピー</button>
+        <button type="button" class="btn ghost" id="copy" hidden>結果をコピー</button>
       </div>
-      <p class="note" id="sample-note">サンプルの名前で表示しています。名前を書き換えて「振り分ける」を押してください。</p>
+      <p class="note" id="empty-note">名前を入力して「振り分ける」を押すと、ここに結果が表示されます。</p>
       <div class="grid" id="out" aria-live="polite"></div>
     </section>
   </div>
@@ -158,12 +158,10 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: colu
 
 <script>
 (function () {
-  //var SAMPLE = ["田中 花子", "Alex", "佐藤 健", "Mika99", "鈴木 一郎", "ジョン", "Yuki_T", "山本 さくら", "Ken-2", "Rina"];
   var $ = function (id) { return document.getElementById(id); };
   var names = $("names"), sizeEl = $("size"), out = $("out"), err = $("err"), count = $("count");
   var lastGroups = [], lastLabel = "ペア", prevPairs = new Set(), sampleShown = true;
 
-  names.value = SAMPLE.join("\n");
 
   function parseNames(text) {
     var seen = new Set(), list = [], dups = 0;
@@ -276,7 +274,8 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: colu
     lastGroups = best;
     lastLabel = size === 2 ? "ペア" : "グループ";
     render(best, lastLabel);
-    if (fromUser && sampleShown) { $("sample-note").hidden = true; sampleShown = false; }
+    $("empty-note").hidden = true;
+    $("copy").hidden = false;
     $("go").textContent = "もう一度振り分ける";
   }
 
@@ -303,7 +302,6 @@ fieldset { border: 0; padding: 0; margin: 0; display: flex; flex-direction: colu
   });
 
   updateCount();
-  draw(false);
 })();
 </script>
 
